@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>README.md</title>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+    
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+html,footer,header{
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Custom MD PDF CSS
+ */
+html,footer,header{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+
+ }
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+<link rel="stylesheet" href="file:///r%3A/2.Travail/1.Enseignement/Cours/_1.Outils/2.Developpement/1.SCSS/main.css" type="text/css"><link rel="stylesheet" href="file:///d%3A/rdaros/Cours/_1.Outils/2.Developpement/1.SCSS/main.css" type="text/css">
+</head>
+
+<body>
+    <h1 id="%F0%9F%8C%BF-naturezaviva--exemplo-de-despregamento-continuo">🌿 NaturezaViva — Exemplo de Despregamento Continuo</h1>
+<blockquote>
+<p><strong>Proxecto didáctico</strong> para demostrar o fluxo de <strong>Despregamento Continuo (CD)</strong> con <strong>GitHub + Netlify</strong><br>
+Tecnoloxías: HTML5 · CSS3 · JavaScript Vanilla</p>
+</blockquote>
+<hr>
+<h2 id="%F0%9F%93%8B-%C3%ADndice">📋 Índice</h2>
+<ol>
+<li><a href="#que-%C3%A9-o-despregamento-continuo">Que é o Despregamento Continuo?</a></li>
+<li><a href="#estrutura-do-proxecto">Estrutura do Proxecto</a></li>
+<li><a href="#paso-1--subir-o-proxecto-a-github">Paso 1 — Subir o Proxecto a GitHub</a></li>
+<li><a href="#paso-2--conectar-con-netlify">Paso 2 — Conectar con Netlify</a></li>
+<li><a href="#paso-3--verificar-o-despregamento">Paso 3 — Verificar o Despregamento</a></li>
+<li><a href="#paso-4--facer-un-cambio-e-ver-o-cd-en-acci%C3%B3n">Paso 4 — Facer un Cambio e Ver o CD en Acción</a></li>
+<li><a href="#configuraci%C3%B3n-de-netlify-netlifytoml">Configuración de Netlify (netlify.toml)</a></li>
+<li><a href="#preguntas-frecuentes">Preguntas Frecuentes</a></li>
+</ol>
+<hr>
+<h2 id="que-%C3%A9-o-despregamento-continuo">Que é o Despregamento Continuo?</h2>
+<p>O <strong>Despregamento Continuo (CD — Continuous Deployment)</strong> é unha práctica de desenvolvemento onde cada cambio que se fai no código e se sube ao repositorio (push) <strong>desprégase automaticamente</strong> na plataforma de produción sen intervención manual.</p>
+<pre class="hljs"><code><div>Desenvolve en local → git commit → git push → ✅ Publicado automaticamente
+</div></code></pre>
+<h3 id="fluxo-completo">Fluxo completo:</h3>
+<pre class="hljs"><code><div>┌─────────────┐    push    ┌──────────────┐   webhook   ┌─────────────┐
+│  VS Code     │ ────────► │   GitHub     │ ──────────► │   Netlify   │
+│  (local)     │           │ (repositorio)│             │ (produción) │
+└─────────────┘            └──────────────┘             └─────────────┘
+                                                                │
+                                                         Build + Deploy
+                                                                │
+                                                    https://teu-sitio.netlify.app
+</div></code></pre>
+<hr>
+<h2 id="estrutura-do-proxecto">Estrutura do Proxecto</h2>
+<pre class="hljs"><code><div>exemplo_despregamento_baio_2026/
+│
+├── index.html          ← Páxina principal
+├── netlify.toml        ← Configuración de Netlify
+├── README.md           ← Esta guía
+│
+├── css/
+│   └── style.css       ← Estilos da páxina
+│
+└── js/
+    └── main.js         ← Lóxica JavaScript
+</div></code></pre>
+<hr>
+<h2 id="paso-1--subir-o-proxecto-a-github">Paso 1 — Subir o Proxecto a GitHub</h2>
+<h3 id="11-crear-un-repositorio-en-github">1.1 Crear un repositorio en GitHub</h3>
+<ol>
+<li>Accede a <a href="https://github.com">github.com</a> e fai clic en <strong>&quot;New repository&quot;</strong></li>
+<li>Nome: <code>exemplo_despregamento_baio_2026</code></li>
+<li>Visibilidade: <strong>Public</strong> (necesario para Netlify gratuíto)</li>
+<li><strong>Non</strong> marques &quot;Add README&quot; (xa o temos)</li>
+<li>Fai clic en <strong>&quot;Create repository&quot;</strong></li>
+</ol>
+<h3 id="12-inicializar-git-en-local-e-subir-o-c%C3%B3digo">1.2 Inicializar Git en local e subir o código</h3>
+<p>Abre o terminal no cartafol do proxecto e executa:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># 1. Inicializar o repositorio Git</span>
+git init
+
+<span class="hljs-comment"># 2. Engadir todos os ficheiros</span>
+git add .
+
+<span class="hljs-comment"># 3. Facer o primeiro commit</span>
+git commit -m <span class="hljs-string">"feat: proxecto inicial - NaturezaViva"</span>
+
+<span class="hljs-comment"># 4. Vincular co repositorio de GitHub (substitúe o URL polo teu)</span>
+git remote add origin https://github.com/tonikampos/exemplo_despregamento_baio_2026.git
+
+<span class="hljs-comment"># 5. Subir o código á rama principal</span>
+git push -u origin main
+</div></code></pre>
+<blockquote>
+<p>⚠️ <strong>Nota:</strong> Se pide credenciais, configura un <strong>Personal Access Token</strong> en GitHub:<br>
+Settings → Developer settings → Personal access tokens → Tokens (classic)</p>
+</blockquote>
+<hr>
+<h2 id="paso-2--conectar-con-netlify">Paso 2 — Conectar con Netlify</h2>
+<h3 id="21-crear-conta-en-netlify">2.1 Crear conta en Netlify</h3>
+<ol>
+<li>Vai a <a href="https://netlify.com">netlify.com</a></li>
+<li>Fai clic en <strong>&quot;Sign up&quot;</strong> → Escolla <strong>&quot;GitHub&quot;</strong> para iniciar sesión</li>
+<li>Autoriza a Netlify a acceder ao teu GitHub</li>
+</ol>
+<h3 id="22-crear-un-novo-sitio">2.2 Crear un novo sitio</h3>
+<ol>
+<li>No panel de Netlify, fai clic en <strong>&quot;Add new site&quot;</strong> → <strong>&quot;Import an existing project&quot;</strong></li>
+<li>Escolla <strong>&quot;GitHub&quot;</strong> como provedor de Git</li>
+<li>Busca e selecciona o repositorio <code>exemplo_despregamento_baio_2026</code></li>
+</ol>
+<h3 id="23-configurar-o-despregamento">2.3 Configurar o despregamento</h3>
+<p>Na pantalla de configuración verás:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Branch to deploy</strong></td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td><strong>Base directory</strong></td>
+<td><em>(deixar baleiro)</em></td>
+</tr>
+<tr>
+<td><strong>Build command</strong></td>
+<td><em>(deixar baleiro — é un sitio estático)</em></td>
+</tr>
+<tr>
+<td><strong>Publish directory</strong></td>
+<td><code>.</code> ou <em>(deixar baleiro)</em></td>
+</tr>
+</tbody>
+</table>
+<ol start="4">
+<li>Fai clic en <strong>&quot;Deploy site&quot;</strong></li>
+</ol>
+<h3 id="24-o-sitio-est%C3%A1-publicado-%F0%9F%8E%89">2.4 O sitio está publicado! 🎉</h3>
+<p>Netlify asignarache un URL aleatorio como:</p>
+<pre class="hljs"><code><div>https://amazing-rosalind-a1b2c3.netlify.app
+</div></code></pre>
+<p>Podes cambialo en <strong>Site settings → Domain management → Custom domains</strong>.</p>
+<hr>
+<h2 id="paso-3--verificar-o-despregamento">Paso 3 — Verificar o Despregamento</h2>
+<ol>
+<li>No panel de Netlify vai a <strong>&quot;Deploys&quot;</strong></li>
+<li>Verás o historial de todos os despregamentos con:
+<ul>
+<li>✅ Estado (Published / Failed)</li>
+<li>📅 Data e hora</li>
+<li>💬 Mensaxe do commit</li>
+<li>⏱ Tempo de build</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="paso-4--facer-un-cambio-e-ver-o-cd-en-acci%C3%B3n">Paso 4 — Facer un Cambio e Ver o CD en Acción</h2>
+<p>Este é o núcleo do exemplo. Vamos a demostrar o CD:</p>
+<h3 id="41-modifica-algo-no-c%C3%B3digo">4.1 Modifica algo no código</h3>
+<p>Por exemplo, en <code>index.html</code> cambia o título do hero:</p>
+<pre class="hljs"><code><div><span class="hljs-comment">&lt;!-- Antes --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"hero-title"</span>&gt;</span>Descobre a <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"highlight"</span>&gt;</span>Natureza<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Despois --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"hero-title"</span>&gt;</span>Explora a <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"highlight"</span>&gt;</span>Natureza<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span> ✨<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+</div></code></pre>
+<p>Ou engade unha nova curiosidade en <code>js/main.js</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-string">"🌊 O océano Pacífico é máis grande que toda a superficie terrestre combinada."</span>
+</div></code></pre>
+<h3 id="42-commit-e-push">4.2 Commit e Push</h3>
+<pre class="hljs"><code><div>git add .
+git commit -m <span class="hljs-string">"fix: actualización do título do hero"</span>
+git push
+</div></code></pre>
+<h3 id="43-observa-o-despregamento-autom%C3%A1tico">4.3 Observa o despregamento automático</h3>
+<ol>
+<li>Ve ao panel de Netlify → <strong>&quot;Deploys&quot;</strong></li>
+<li>Verás un novo despregamento en progreso (amarelo ⚡)</li>
+<li>En poucos segundos estará publicado (verde ✅)</li>
+<li>Refresca o teu sitio web — <strong>o cambio xa está en produción!</strong></li>
+</ol>
+<hr>
+<h2 id="configuraci%C3%B3n-de-netlify-netlifytoml">Configuración de Netlify (netlify.toml)</h2>
+<p>O ficheiro <code>netlify.toml</code> permite configurar Netlify desde o propio repositorio:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># netlify.toml — Configuración do sitio en Netlify</span>
+
+<span class="hljs-section">[build]</span>
+  publish = "."        <span class="hljs-comment"># Cartafol a publicar</span>
+
+<span class="hljs-section">[[headers]]</span>
+  for = "/*"
+  <span class="hljs-section">[headers.values]</span>
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1<span class="hljs-comment">; mode=block"</span>
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+<span class="hljs-section">[[redirects]]</span>
+  from = "/old-page"
+  to = "/index.html"
+  status = 301
+</div></code></pre>
+<hr>
+<h2 id="preguntas-frecuentes">Preguntas Frecuentes</h2>
+<p><strong>❓ Netlify soporta PHP?</strong><br>
+Non. Netlify só soporta sitios estáticos (HTML/CSS/JS). Para PHP usa Render, Railway ou un VPS.</p>
+<p><strong>❓ Cantos sitios podo ter gratuitamente?</strong><br>
+Netlify Free permite sitios ilimitados con 100GB de ancho de banda ao mes.</p>
+<p><strong>❓ Podo usar un dominio propio?</strong><br>
+Si. En Site settings → Domain management podes engadir o teu dominio e Netlify xestiona o SSL automaticamente.</p>
+<p><strong>❓ Que pasa se o build falla?</strong><br>
+Netlify mantén a versión anterior en produción. Podes ver o erro en Deploys → (despregamento fallido) → View log.</p>
+<p><strong>❓ Podo despregar só desde certas ramas?</strong><br>
+Si. En Site settings → Build &amp; deploy → Branch deploys podes configurar que ramas activan despregamentos.</p>
+<hr>
+<h2 id="%F0%9F%94%97-recursos">🔗 Recursos</h2>
+<ul>
+<li><a href="https://docs.netlify.com">Documentación de Netlify</a></li>
+<li><a href="https://docs.github.com/en/get-started">GitHub Docs — Getting started</a></li>
+<li><a href="https://docs.netlify.com/configure-builds/file-based-configuration/">Netlify TOML Reference</a></li>
+</ul>
+<hr>
+<p><em>Proxecto creado con fins didácticos — IES Urbano Lugrís 2025/2026</em></p>
+
+</body>
+
+</html>
